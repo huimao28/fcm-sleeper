@@ -4,15 +4,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Required for sideload/debug builds to resolve the dynamically discovered package names. -->
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <queries><package android:name="com.google.android.gms" /></queries>
     <application android:theme="@style/Theme.FcmSleeper" android:label="FCM 休眠管理器" android:allowBackup="false" android:supportsRtl="true">
         <provider android:name="rikka.shizuku.ShizukuProvider" android:authorities="${applicationId}.shizuku" android:exported="true" android:multiprocess="false" android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
-        <activity android:name=".AppPickerActivity" android:exported="false" android:parentActivityName=".PolicyGroupEditorActivity" />
-        <activity android:name=".PolicyGroupEditorActivity" android:exported="false" android:parentActivityName=".MainActivity" />
-        <activity android:name=".PushDetailActivity" android:exported="false" android:parentActivityName=".MainActivity" />
-        <activity android:name=".AppDetailActivity" android:exported="false" android:parentActivityName=".MainActivity" />
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
         <receiver android:name=".service.ServiceRestoreReceiver" android:exported="false"><intent-filter><action android:name="android.intent.action.BOOT_COMPLETED"/><action android:name="android.intent.action.MY_PACKAGE_REPLACED"/></intent-filter></receiver>
         <service android:name=".service.SleepMonitorService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="在本地轮询前台应用并执行用户明确配置的延时休眠策略" /></service>
