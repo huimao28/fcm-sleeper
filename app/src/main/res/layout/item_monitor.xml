@@ -1,31 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:layout_marginBottom="10dp" app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
-    app:cardCornerRadius="20dp" app:cardElevation="0dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:minHeight="104dp" android:gravity="center_vertical" android:orientation="horizontal" android:padding="16dp">
-        <ImageView android:id="@+id/monitorIcon" android:layout_width="56dp" android:layout_height="56dp" android:contentDescription="应用图标"/>
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:layout_marginStart="14dp" android:orientation="vertical">
-            <TextView android:id="@+id/monitorName" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:maxLines="1" android:ellipsize="end" android:textAppearance="?attr/textAppearanceTitleMedium"/>
-            <TextView android:id="@+id/monitorStatus" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="5dp" android:textAppearance="?attr/textAppearanceBodyLarge"/>
-            <TextView android:id="@+id/monitorMeta" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="3dp" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant"/>
-        </LinearLayout>
-        <FrameLayout android:id="@+id/monitorTimer" android:layout_width="72dp" android:layout_height="72dp"
-            android:layout_marginStart="12dp" android:contentDescription="休眠倒计时">
-            <com.google.android.material.progressindicator.CircularProgressIndicator
-                android:id="@+id/monitorProgress" android:layout_width="match_parent" android:layout_height="match_parent"
-                android:indeterminate="false" android:max="100" android:progress="0"
-                app:indicatorColor="?attr/colorPrimary" app:indicatorSize="64dp" app:trackColor="?attr/colorSurfaceVariant"
-                app:trackThickness="5dp" app:trackCornerRadius="3dp"/>
-            <TextView android:id="@+id/monitorTimerText" android:layout_width="match_parent" android:layout_height="match_parent"
-                android:gravity="center" android:maxLines="1" android:text="—"
-                android:textAppearance="?attr/textAppearanceLabelLarge" android:textColor="?attr/colorOnSurface"/>
-        </FrameLayout>
-    </LinearLayout>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" style="@style/Widget.Fcm.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginVertical="4dp" app:cardBackgroundColor="?attr/colorSurfaceContainerLow">
+ <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:minHeight="84dp" android:orientation="horizontal" android:paddingHorizontal="14dp" android:paddingVertical="10dp">
+  <ImageView android:id="@+id/monitorIcon" android:layout_width="48dp" android:layout_height="48dp" android:contentDescription="应用图标"/>
+  <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+   <TextView android:id="@+id/monitorName" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAppearance="?attr/textAppearanceTitleMedium" android:textColor="?attr/colorOnSurface"/>
+   <TextView android:id="@+id/monitorStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:ellipsize="end" android:maxLines="1" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorPrimary"/>
+   <TextView android:id="@+id/monitorMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textAppearance="?attr/textAppearanceBodySmall" android:textColor="?attr/colorOnSurfaceVariant"/>
+  </LinearLayout>
+  <FrameLayout android:id="@+id/monitorTimer" android:layout_width="48dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:contentDescription="休眠倒计时">
+   <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/monitorProgress" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_gravity="center" android:indeterminate="false" android:max="100" android:progress="0" app:indicatorColor="?attr/colorPrimary" app:indicatorSize="44dp" app:trackColor="?attr/colorSurfaceVariant" app:trackCornerRadius="2dp" app:trackThickness="3dp"/>
+   <TextView android:id="@+id/monitorTimerText" android:layout_width="match_parent" android:layout_height="match_parent" android:ellipsize="end" android:gravity="center" android:maxLines="1" android:text="–" android:textAppearance="?attr/textAppearanceLabelSmall" android:textColor="?attr/colorOnSurface"/>
+  </FrameLayout>
+ </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

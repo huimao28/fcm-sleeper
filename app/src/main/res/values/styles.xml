@@ -15,7 +15,7 @@
     </style>
     <style name="Shape.Fcm.Small" parent="ShapeAppearance.Material3.Corner.Medium"><item name="cornerSize">12dp</item></style>
     <style name="Shape.Fcm.Medium" parent="ShapeAppearance.Material3.Corner.Large"><item name="cornerSize">20dp</item></style>
-    <style name="Shape.Fcm.Large" parent="ShapeAppearance.Material3.Corner.ExtraLarge"><item name="cornerSize">28dp</item></style>
+    <style name="Shape.Fcm.Large" parent="ShapeAppearance.Material3.Corner.ExtraLarge"><item name="cornerSize">24dp</item></style>
     <style name="ThemeOverlay.Fcm.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="bottomSheetStyle">@style/Widget.Fcm.BottomSheet</item>
     </style>
@@ -23,7 +23,7 @@
         <item name="shapeAppearance">@style/Shape.Fcm.Large</item>
         <item name="backgroundTint">?attr/colorSurface</item>
     </style>
-    <style name="Widget.Fcm.Card" parent="Widget.Material3.CardView.Filled"><item name="cardBackgroundColor">?attr/colorSurfaceContainer</item><item name="cardCornerRadius">24dp</item><item name="cardElevation">0dp</item><item name="strokeWidth">0dp</item></style>
-    <style name="Widget.Fcm.Hero" parent="Widget.Material3.CardView.Filled"><item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item><item name="cardCornerRadius">28dp</item><item name="cardElevation">0dp</item><item name="strokeWidth">0dp</item></style>
+    <style name="Widget.Fcm.Card" parent="Widget.Material3.CardView.Filled"><item name="cardBackgroundColor">?attr/colorSurfaceContainer</item><item name="cardCornerRadius">20dp</item><item name="cardElevation">0dp</item><item name="strokeWidth">0dp</item></style>
+    <style name="Widget.Fcm.Hero" parent="Widget.Material3.CardView.Filled"><item name="cardBackgroundColor">?attr/colorSurfaceContainerHigh</item><item name="cardCornerRadius">24dp</item><item name="cardElevation">0dp</item><item name="strokeWidth">0dp</item></style>
     <style name="Widget.Fcm.ActionButton" parent="Widget.Material3.Button.TextButton"><item name="android:minHeight">56dp</item><item name="cornerRadius">20dp</item><item name="android:textColor">?attr/colorOnSurface</item></style>
 </resources>

@@ -41,7 +41,7 @@ class PushDetailActivity : AppCompatActivity() {
         setContentView(R.layout.activity_push_detail)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.pushRoot)) { _, insets ->
             val b = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            findViewById<View>(R.id.pushToolbar).apply { setPadding(b.left, b.top, b.right, 0); layoutParams.height = dp(80) + b.top }
+            findViewById<View>(R.id.pushToolbar).apply { setPadding(b.left, b.top, b.right, 0); layoutParams.height = dp(64) + b.top }
             findViewById<View>(R.id.pushScroll).setPadding(b.left, 0, b.right, b.bottom)
             insets
         }

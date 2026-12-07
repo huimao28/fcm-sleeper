@@ -38,7 +38,7 @@ class PolicyGroupsFragment : Fragment(R.layout.fragment_policy_groups) {
         val widthDp = resources.displayMetrics.widthPixels / resources.displayMetrics.density
         val large = (resources.configuration.screenLayout and Configuration.SCREENLAYOUT_SIZE_MASK) >= Configuration.SCREENLAYOUT_SIZE_LARGE
         list.layoutManager = if (large || widthDp >= 600) GridLayoutManager(requireContext(), (widthDp / 360).toInt().coerceAtLeast(2)) else LinearLayoutManager(requireContext())
-        list.setPadding(list.paddingLeft, list.paddingTop, list.paddingRight, dp(176))
+        list.setPadding(list.paddingLeft, list.paddingTop, list.paddingRight, dp(104))
         view.findViewById<View>(R.id.usageAction).setOnClickListener { startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)) }
         view.findViewById<View>(R.id.shizukuAction).setOnClickListener { if (shell.available()) shell.requestPermission() else requireContext().packageManager.getLaunchIntentForPackage("moe.shizuku.privileged.api")?.let(::startActivity) ?: Toast.makeText(requireContext(), "未找到 Shizuku", Toast.LENGTH_LONG).show() }
     }
@@ -132,5 +132,5 @@ private class GroupAdapter(val rows: List<PolicyGroup>, val open: (PolicyGroup) 
     class Holder(v: View) : RecyclerView.ViewHolder(v) { val name:TextView=v.findViewById(R.id.groupName);val delay:Chip=v.findViewById(R.id.groupDelay);val apps:Chip=v.findViewById(R.id.groupApps);val status:TextView=v.findViewById(R.id.groupStatus);val enabled:MaterialSwitch=v.findViewById(R.id.groupEnabled);val more:View=v.findViewById(R.id.groupMore) }
     override fun onCreateViewHolder(parent: ViewGroup, type: Int)=Holder(LayoutInflater.from(parent.context).inflate(R.layout.item_policy_group,parent,false))
     override fun getItemCount()=rows.size
-    override fun onBindViewHolder(h:Holder,p:Int){val g=rows[p];h.name.text=g.name;h.delay.text="延时 ${g.delayMinutes} 分钟";h.apps.text="${g.packages.size} 个应用";h.status.text=if(g.enabled)"策略生效中" else "策略已暂停";h.enabled.setOnCheckedChangeListener(null);h.enabled.isChecked=g.enabled;h.enabled.setOnCheckedChangeListener{_,v->toggle(g,v)};h.itemView.contentDescription="${g.name}，延时 ${g.delayMinutes} 分钟，${g.packages.size} 个应用，${if(g.enabled)"已启用" else "已停用"}";h.itemView.setOnClickListener{actions(it,g)};h.itemView.setOnLongClickListener{open(g);true};h.more.setOnClickListener{actions(it,g)}}
+    override fun onBindViewHolder(h:Holder,p:Int){val g=rows[p];h.name.text=g.name;h.delay.text="延时 ${g.delayMinutes} 分钟";h.apps.text="${g.packages.size} 个应用";h.status.text="${if(g.enabled)"策略生效中" else "策略已暂停"} · ${g.delayMinutes} 分钟 · ${g.packages.size} 个应用";h.enabled.setOnCheckedChangeListener(null);h.enabled.isChecked=g.enabled;h.enabled.setOnCheckedChangeListener{_,v->toggle(g,v)};h.itemView.contentDescription="${g.name}，延时 ${g.delayMinutes} 分钟，${g.packages.size} 个应用，${if(g.enabled)"已启用" else "已停用"}";h.itemView.setOnClickListener{actions(it,g)};h.itemView.setOnLongClickListener{open(g);true};h.more.setOnClickListener{actions(it,g)}}
 }

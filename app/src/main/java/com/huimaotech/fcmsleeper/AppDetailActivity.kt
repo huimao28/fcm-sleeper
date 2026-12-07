@@ -46,7 +46,7 @@ class AppDetailActivity : AppCompatActivity() {
         setContentView(R.layout.activity_app_detail)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.detailRoot)) { _, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            findViewById<View>(R.id.detailToolbar).apply { setPadding(bars.left, bars.top, bars.right, 0); layoutParams.height = dp(80) + bars.top }
+            findViewById<View>(R.id.detailToolbar).apply { setPadding(bars.left, bars.top, bars.right, 0); layoutParams.height = dp(64) + bars.top }
             findViewById<View>(R.id.detailScroll).setPadding(bars.left, 0, bars.right, bars.bottom)
             insets
         }
