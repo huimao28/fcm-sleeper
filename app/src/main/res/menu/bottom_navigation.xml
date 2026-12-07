@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+ <item android:id="@+id/nav_home" android:icon="@drawable/baseline_home_24" android:title="首页"/>
+ <item android:id="@+id/nav_monitor" android:icon="@drawable/baseline_monitor_24" android:title="监控"/>
+ <item android:id="@+id/nav_groups" android:icon="@drawable/baseline_policy_24" android:title="策略组"/>
+ <item android:id="@+id/nav_settings" android:icon="@drawable/baseline_settings_24" android:title="设置"/>
+</menu>

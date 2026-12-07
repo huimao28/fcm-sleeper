@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/groupsRoot" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/colorSurface">
+    <com.google.android.material.appbar.AppBarLayout android:id="@+id/groupsAppBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/colorSurface">
+        <com.google.android.material.appbar.MaterialToolbar android:id="@+id/groupsToolbar" android:layout_width="match_parent" android:layout_height="80dp" android:gravity="center_vertical" android:title="策略组" />
+    </com.google.android.material.appbar.AppBarLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        <com.google.android.material.card.MaterialCardView android:id="@+id/permissionCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginHorizontal="16dp" android:layout_marginTop="8dp" app:cardBackgroundColor="?attr/colorTertiaryContainer" app:cardCornerRadius="24dp" app:cardElevation="0dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/permissionTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="?attr/textAppearanceTitleMedium" />
+                <TextView android:id="@+id/permissionText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textAppearance="?attr/textAppearanceBodyMedium" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end" android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton android:id="@+id/usageAction" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="使用情况权限" />
+                    <com.google.android.material.button.MaterialButton android:id="@+id/shizukuAction" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="48dp" android:text="Shizuku 授权" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <androidx.recyclerview.widget.RecyclerView android:id="@+id/groupsList" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:padding="16dp" android:paddingBottom="104dp" />
+            <LinearLayout android:id="@+id/groupsEmpty" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="vertical" android:padding="32dp">
+                <ImageView android:layout_width="64dp" android:layout_height="64dp" android:alpha="0.7" android:contentDescription="" android:src="@drawable/outline_wb_cloudy_24" app:tint="?attr/colorPrimary" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="还没有策略组" android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:text="创建策略组，为支持 FCM 的应用统一设置延时" android:textAppearance="?attr/textAppearanceBodyMedium" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigation" android:layout_width="match_parent" android:layout_height="80dp"
+        android:layout_gravity="bottom" android:background="?attr/colorSurfaceContainer" android:elevation="3dp"
+        app:labelVisibilityMode="labeled" app:menu="@menu/bottom_navigation" />
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton android:id="@+id/addGroup" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="16dp" android:contentDescription="新建策略组" android:text="新建策略组" app:icon="@drawable/baseline_add_24" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

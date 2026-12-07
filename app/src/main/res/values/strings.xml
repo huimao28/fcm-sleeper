@@ -1,0 +1,3 @@
+<resources>
+<string name="app_name">FCM 休眠管理器</string><string name="toolbar_search">搜索应用</string><string name="toolbar_help">事件日志</string><string name="toolbar_hideSystemApp">显示系统应用</string><string name="toolbar_showUnsupportApp">显示不支持 FCM</string><string name="toolbar_openGcmDiagnostics">打开 FCM 诊断</string><string name="china_only">仅中国应用</string><string name="refresh">刷新应用列表</string>
+</resources>

@@ -1,0 +1,25 @@
+# Gradle
+.gradle/
+**/build/
+build/
+.kotlin/
+
+# Local Android SDK configuration
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.apk
+*.aab
+*.apks
+
+# Local reports and temporary audit output
+audit/
+*.log

@@ -1,0 +1,36 @@
+FCM Sleeper 0.6.0 — Third-party attribution and modifications
+
+This combined work is distributed under GNU GPL v3 (see LICENSE).
+
+FCMPushViewer
+Copyright (c) HappyMax0 and contributors
+https://github.com/HappyMax0/FCMPushViewer
+Pinned commit: ff311bd2fad3cabe92a5ae475464eb244e8afd19 (2025-08-26)
+License: Apache License 2.0; verbatim license retained as APACHE-2.0-FCMPushViewer.txt.
+
+Copied/adapted interactions and files: MainActivity.kt application scan/search/filter/refresh,
+responsive RecyclerView grid/list, app-details click and GcmDiagnostics launch;
+MainFragment.kt; activity_main.xml, fragment_main.xml, activity_main_toolbar.xml,
+applist_item.xml structure; baseline_cloud_sync.xml, outline_wb_cloudy_24.xml,
+baseline_help_outline.xml, baseline_android.xml and baseline_wb_cloudy_24.xml.
+Modifications: namespace and Chinese product name; current edge-to-edge handling/accessibility;
+legacy receiver heuristic retained; MESSAGING_EVENT/FirebaseMessagingService detection added;
+China-only filter, independent event log, delayed UsageStats policy, strict fixed-argv Shizuku
+`am kill PACKAGE`, stopped=false verification, and unavailable-diagnostics message added.
+
+The 0.6.0 PushDetailActivity presentation was independently implemented with Material 3 Expressive.
+FCMPushViewer “FCM View” figure 2 was used only as a visual/product reference. No code or resources
+of unknown or unverified license were copied; Apache-2.0 applies only to the specifically identified
+FCMPushViewer material above.
+
+FlClash
+Copyright FlClash contributors
+https://github.com/chen08209/FlClash
+Pinned commit: deba70d80d2af509171f9c6465de9d14719f0399
+License: GNU GPL v3.
+China package/component/archive classification is derived from FlClash. APK/DEX inspection runs
+on Dispatchers.IO and uses cached classifier/archive results where available. The combined work is
+therefore GPL-3.0; Apache-2.0 remains applicable to the identified FCMPushViewer portions.
+
+HMA product-structure reference
+The policy-groups → editor → generic app-picker information architecture was informed by the public product presentation in HMA commit bd5466b. No HMA source code, resources, or implementation were copied; this project independently implements only a similar general interaction structure. All HMA materials remain copyright of their respective owner(s).
