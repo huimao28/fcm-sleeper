@@ -23,3 +23,9 @@ Thumbs.db
 # Local reports and temporary audit output
 audit/
 *.log
+
+# Release signing material must never be committed
+*.jks
+*.keystore
+release-signing.properties
+keystore/
