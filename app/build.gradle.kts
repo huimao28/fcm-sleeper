@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.huimaotech.fcmsleeper"
-    compileSdk = 37
+    compileSdk = 34
     buildToolsVersion = "35.0.0"
     defaultConfig {
         applicationId = "com.huimaotech.fcmsleeper"
