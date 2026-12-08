@@ -38,7 +38,9 @@ jobs:
         run: |
           SDKM="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
           test -x "$SDKM" || SDKM=$(command -v sdkmanager)
-          yes | "$SDKM" --install "platforms;android-${COMPILE_SDK}" "build-tools;35.0.0" > /dev/null
+          yes | "$SDKM" --install "platforms;android-${COMPILE_SDK}.0" "build-tools;35.0.0" > /dev/null
+          # AGP currently expects integer platform directory/API metadata.
+          ln -sfn "$ANDROID_HOME/platforms/android-${COMPILE_SDK}.0" "$ANDROID_HOME/platforms/android-${COMPILE_SDK}"
           echo "PLATFORM_DIR=$ANDROID_HOME/platforms/android-${COMPILE_SDK}" >> "$GITHUB_ENV"
 
       # AOSP platform packages published for API 37 initially shipped
