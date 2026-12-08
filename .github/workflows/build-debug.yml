@@ -26,12 +26,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Probe Android SDK
+        run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-unset}"
+          SDKM="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKM" || SDKM=$(command -v sdkmanager)
+          echo "SDKMANAGER=$SDKM"
+          "$SDKM" --list | grep -E "platforms;android-(3[4-9])" | head -20
 
       - name: Install Android SDK components
         run: |
-          sdkmanager --install "platforms;android-${COMPILE_SDK}" "build-tools;35.0.0"
+          SDKM="${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$SDKM" || SDKM=$(command -v sdkmanager)
+          yes | "$SDKM" --install "platforms;android-${COMPILE_SDK}" "build-tools;35.0.0" > /dev/null
           echo "PLATFORM_DIR=$ANDROID_HOME/platforms/android-${COMPILE_SDK}" >> "$GITHUB_ENV"
 
       # AOSP platform packages published for API 37 initially shipped
