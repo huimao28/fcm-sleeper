@@ -133,8 +133,12 @@ private fun AppRoot(
                 GroupsScreen(onEditGroup = { id -> nav.navigate("groups/edit/${encode(id)}") })
             }
             composable("settings") {
-                SettingsScreen(onRequestNotification = onRequestNotification)
+                SettingsScreen(
+                    onRequestNotification = onRequestNotification,
+                    onOpenAbout = { nav.navigate("about") },
+                )
             }
+            composable("about") { AboutScreen(onBack = { nav.popBackStack() }) }
             composable("push/{pkg}") { backStack ->
                 PushDetailScreen(decode(backStack.arguments?.getString("pkg").orEmpty())) { nav.popBackStack() }
             }

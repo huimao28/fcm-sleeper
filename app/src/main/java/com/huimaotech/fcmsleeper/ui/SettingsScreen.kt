@@ -26,7 +26,7 @@ import com.huimaotech.fcmsleeper.data.ShizukuShell
 import com.huimaotech.fcmsleeper.data.UsageAccessChecker
 
 @Composable
-fun SettingsScreen(onRequestNotification: () -> Unit) {
+fun SettingsScreen(onRequestNotification: () -> Unit, onOpenAbout: () -> Unit) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val shell = remember { ShizukuShell() }
@@ -100,8 +100,8 @@ fun SettingsScreen(onRequestNotification: () -> Unit) {
 
             SectionHeader("关于")
             SegmentedList(listOf(
-                SegmentSpec("安全说明", "仅执行固定命令 am kill PACKAGE，从不 force-stop，并跳过本应用、GMS 与当前前台应用。", Icons.Default.VerifiedUser),
-                SegmentSpec("版本", "FCM 休眠管理器 0.9.0 (18)", Icons.Default.Android),
+                SegmentSpec("关于应用", "版本、开源许可与安全说明", Icons.Default.Info, onClick = onOpenAbout),
+                SegmentSpec("版本", "0.9.1 (19) · targetSdk 37", Icons.Default.Android),
             ))
             Spacer(Modifier.height(24.dp))
         }
