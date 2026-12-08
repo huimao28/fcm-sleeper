@@ -24,6 +24,7 @@ class SleepMonitorService : Service() {
     private var lastUsageQueryTime = 0L
     private val eventDeduplicator = UsageEventDeduplicator()
     private val bootstrappedPackages = mutableSetOf<String>()
+    private var lastReconcileTime = 0L
 
     override fun onCreate() {
         super.onCreate(); groups = PolicyGroupRepository(this); log = EventLog(this)
@@ -60,10 +61,10 @@ class SleepMonitorService : Service() {
             val missing = active.keys - bootstrappedPackages
             if (missing.isNotEmpty()) bootstrap(active, missing, now)
             pollUsageEvents(active, now)
+            if (now - lastReconcileTime >= RECONCILE_MS) reconcileRuntime(active, now)
 
             // Publish before consuming due timers so the monitor can observe restored state.
-            MonitorRuntimeStore.foregroundPackage = foreground
-            MonitorRuntimeStore.setPending(policy.pendingSnapshot())
+            MonitorRuntimeStore.publish(foreground, policy.pendingSnapshot())
             policy.due(now).forEach { pkg ->
                 log.add("$pkg 后台计时到期，准备执行 am kill")
                 val latestActive = groups.enabledDelayMap()
@@ -71,10 +72,11 @@ class SleepMonitorService : Service() {
                     log.add("$pkg 到期时策略已失效，取消执行")
                 } else {
                     val result = killer.execute(pkg, foreground)
+                    if (result.success) MonitorRuntimeStore.markKilled(pkg)
                     log.add("$pkg 到期：${result.reason}")
                 }
             }
-            MonitorRuntimeStore.setPending(policy.pendingSnapshot())
+            MonitorRuntimeStore.publish(foreground, policy.pendingSnapshot())
             delay(POLL_MS)
         }
     }
@@ -95,7 +97,7 @@ class SleepMonitorService : Service() {
         missing.forEach { pkg ->
             val restored = rebuilt.pending[pkg]
             if (restored != null && pkg != foreground) {
-                policy.leftForeground(pkg, restored.leftAt, restored.delayMinutes)
+                policy.restoreBackground(pkg, restored.leftAt, restored.delayMinutes)
                 log.add("$pkg 恢复后台计时：leftAt=${restored.leftAt}，延时 ${restored.delayMinutes} 分钟")
             } else if (pkg == foreground) {
                 policy.enteredForeground(pkg)
@@ -104,6 +106,27 @@ class SleepMonitorService : Service() {
         }
         bootstrappedPackages += missing
         log.add("UsageEvents 状态重建完成：受管=${active.size}，新增=${missing.size}，前台=${foreground ?: "未知"}")
+    }
+
+    private suspend fun reconcileRuntime(active: Map<String, Int>, now: Long) {
+        val records = queryUsageEvents(now - HISTORY_MS, now)
+        val states = shell.queryPackageStates(active.keys).getOrElse {
+            log.add("定期对账等待 Shizuku：${it.message ?: "进程状态查询失败"}")
+            return
+        }.mapValues { (_, state) -> ManagedProcessState(state.running, state.stopped) }
+        val rebuilt = UsageStateRebuilder.rebuild(records, active, states, now)
+        updateForeground(rebuilt.foregroundPackage, active, now, "定期对账")
+        active.forEach { (pkg, _) ->
+            when {
+                pkg == rebuilt.foregroundPackage -> policy.enteredForeground(pkg)
+                rebuilt.pending[pkg] != null -> {
+                    val restored = rebuilt.pending.getValue(pkg)
+                    policy.restoreBackground(pkg, restored.leftAt, restored.delayMinutes)
+                }
+                else -> policy.cancel(pkg) // stopped or no process: never retain/build a timer
+            }
+        }
+        lastReconcileTime = now
     }
 
     private fun pollUsageEvents(active: Map<String, Int>, now: Long) {
@@ -173,6 +196,7 @@ class SleepMonitorService : Service() {
         const val CHANNEL = "sleep_policy"
         private const val POLL_MS = 2_000L
         private const val OVERLAP_MS = 2_000L
+        private const val RECONCILE_MS = 15_000L
         private const val HISTORY_MS = 24 * 60 * 60 * 1_000L
     }
 }

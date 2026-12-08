@@ -16,6 +16,13 @@ class DelayPolicy {
         require(delayMinutes in setOf(1, 5, 10, 30))
         pending[pkg] = PendingSleep(pkg, now, delayMinutes)
     }
+    /** Keeps an existing timer unless a reliable reconstruction proves an earlier departure. */
+    fun restoreBackground(pkg: String, leftAt: Long, delayMinutes: Int) {
+        require(delayMinutes in setOf(1, 5, 10, 30))
+        val old = pending[pkg]
+        if (old == null || leftAt < old.leftAt) pending[pkg] = PendingSleep(pkg, leftAt, delayMinutes)
+        else if (old.delayMinutes != delayMinutes) pending[pkg] = old.copy(delayMinutes = delayMinutes)
+    }
     fun enteredForeground(pkg: String) { pending.remove(pkg) }
     fun cancel(pkg: String) { pending.remove(pkg) }
     fun reconcile(activeDelays: Map<String, Int>) {

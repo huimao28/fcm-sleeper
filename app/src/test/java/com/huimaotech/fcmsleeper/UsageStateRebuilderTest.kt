@@ -1,6 +1,7 @@
 package com.huimaotech.fcmsleeper
 
 import com.huimaotech.fcmsleeper.policy.*
+import com.huimaotech.fcmsleeper.data.MonitorRuntimeStore
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -56,6 +57,43 @@ class UsageStateRebuilderTest {
             emptyList(), active, mapOf(app to ManagedProcessState(true, false)), 5_000
         )
         assertEquals(5_000L, added.pending[app]?.leftAt)
+    }
+
+    @Test fun threeMinutesAlreadyBackgroundLeavesTwoMinutesOfFiveMinuteDelay() {
+        val now = 10 * 60_000L
+        val leftAt = now - 3 * 60_000L
+        val state = UsageStateRebuilder.rebuild(
+            listOf(
+                UsageEventRecord(app, UsageEventTypes.RESUMED, leftAt - 1_000),
+                UsageEventRecord(app, UsageEventTypes.PAUSED, leftAt),
+                UsageEventRecord(other, UsageEventTypes.RESUMED, leftAt + 100)
+            ), mapOf(app to 5), mapOf(app to ManagedProcessState(true, false)), now
+        )
+        assertEquals(2 * 60_000L, state.pending.getValue(app).dueAt - now)
+    }
+
+    @Test fun existingPendingIsNotResetButReliableEarlierDepartureWins() {
+        val policy = DelayPolicy()
+        policy.leftForeground(app, 5_000, 5)
+        policy.restoreBackground(app, 7_000, 5)
+        assertEquals(5_000L, policy.pendingSnapshot().single().leftAt)
+        policy.restoreBackground(app, 2_000, 5)
+        assertEquals(2_000L, policy.pendingSnapshot().single().leftAt)
+    }
+
+    @Test fun manualKillClearsPendingAndIncrementsRevision() {
+        MonitorRuntimeStore.publish(null, listOf(PendingSleep(app, 1_000, 5)))
+        val before = MonitorRuntimeStore.revision.value
+        MonitorRuntimeStore.markKilled(app)
+        assertNull(MonitorRuntimeStore.pending(app))
+        assertTrue(MonitorRuntimeStore.revision.value > before)
+    }
+
+    @Test fun returningForegroundCancelsExistingPending() {
+        val policy = DelayPolicy()
+        policy.leftForeground(app, 1_000, 5)
+        policy.enteredForeground(app)
+        assertFalse(policy.contains(app))
     }
 
     @Test fun overlapWindowEventsAreProcessedOnlyOnce() {

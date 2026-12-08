@@ -40,6 +40,7 @@ fun MonitorScreen(onOpenApp: (String) -> Unit) {
     var states by remember { mutableStateOf<Map<String, CompactProcessState>>(emptyMap()) }
     var shizukuAvailable by remember { mutableStateOf(true) }
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    val runtimeRevision by MonitorRuntimeStore.revision.collectAsState()
 
     LaunchedEffect(lifecycle) {
         lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -63,6 +64,18 @@ fun MonitorScreen(onOpenApp: (String) -> Unit) {
                 }
             }
         }
+    }
+
+    // Service publications and a successful manual kill bypass the 15-second poll.
+    LaunchedEffect(runtimeRevision, managed) {
+        if (managed.isEmpty()) return@LaunchedEffect
+        val available = withContext(Dispatchers.IO) { runCatching { shell.authorized() }.getOrDefault(false) }
+        shizukuAvailable = available
+        val queriedPackages = managed.map { it.packageName }.toSet()
+        states = if (available) withContext(Dispatchers.IO) {
+            shell.queryPackageStates(queriedPackages).getOrDefault(emptyMap())
+        } else emptyMap()
+        if (available) MonitorRuntimeStore.processQueryCompleted(queriedPackages)
     }
 
     val labels = remember { AppCatalogCache.current().associate { it.packageName to it.label } }
@@ -90,7 +103,7 @@ fun MonitorScreen(onOpenApp: (String) -> Unit) {
                     val state = MonitorStateMapper.map(
                         isForeground = foreground,
                         pendingDueAt = pending?.dueAt,
-                        process = states[ref.packageName],
+                        process = states[ref.packageName].takeUnless { MonitorRuntimeStore.isForcedSleeping(ref.packageName) },
                         shizukuAvailable = shizukuAvailable,
                     )
                     MonitorRowCard(

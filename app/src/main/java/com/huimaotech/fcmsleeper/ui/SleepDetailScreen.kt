@@ -23,6 +23,7 @@ import com.huimaotech.fcmsleeper.data.EventLog
 import com.huimaotech.fcmsleeper.data.MonitorRuntimeStore
 import com.huimaotech.fcmsleeper.data.PolicyGroupRepository
 import com.huimaotech.fcmsleeper.data.ShizukuShell
+import com.huimaotech.fcmsleeper.data.SafeKillExecutor
 import com.huimaotech.fcmsleeper.service.SleepMonitorStarter
 import kotlinx.coroutines.launch
 
@@ -32,6 +33,8 @@ fun SleepDetailScreen(packageName: String, onBack: () -> Unit) {
     val context = LocalContext.current
     val repository = remember { PolicyGroupRepository(context) }
     val shell = remember { ShizukuShell() }
+    val killer = remember { SafeKillExecutor(context.packageName, shell) }
+    val runtimeRevision by MonitorRuntimeStore.revision.collectAsState()
     val scope = rememberCoroutineScope()
     val label = remember(packageName) { AppCatalogCache.current().firstOrNull { it.packageName == packageName }?.label ?: packageName }
     val group = remember(packageName) { repository.groupForPackage(packageName) }
@@ -60,6 +63,7 @@ fun SleepDetailScreen(packageName: String, onBack: () -> Unit) {
             Spacer(Modifier.height(12.dp))
 
             SectionHeader("当前状态")
+            runtimeRevision // observe service/manual state publications
             val pending = MonitorRuntimeStore.pending(packageName)
             SegmentedList(listOf(
                 SegmentSpec(
@@ -109,11 +113,10 @@ fun SleepDetailScreen(packageName: String, onBack: () -> Unit) {
                                 !shell.available() -> Toast.makeText(context, "Shizuku 未运行", Toast.LENGTH_LONG).show()
                                 !shell.authorized() -> { shell.requestPermission(); Toast.makeText(context, "请在 Shizuku 中允许授权", Toast.LENGTH_LONG).show() }
                                 else -> {
-                                    val result = shell.kill(packageName)
-                                    val stopped = shell.isStopped(packageName).getOrDefault(true)
-                                    val ok = result.isSuccess && !stopped
-                                    EventLog(context).add("$packageName 手动 am kill: $ok")
-                                    Toast.makeText(context, if (ok) "已执行 am kill" else "执行失败或状态异常", Toast.LENGTH_LONG).show()
+                                    val result = killer.execute(packageName, MonitorRuntimeStore.foregroundPackage)
+                                    if (result.success) MonitorRuntimeStore.markKilled(packageName)
+                                    EventLog(context).add("$packageName 手动 am kill：${result.reason}")
+                                    Toast.makeText(context, if (result.success) "已结束后台（stopped=false，仍可被 FCM 唤醒）" else "未执行：${result.reason}", Toast.LENGTH_LONG).show()
                                 }
                             }
                             busy = false
