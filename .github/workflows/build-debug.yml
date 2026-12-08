@@ -10,6 +10,9 @@ on:
 permissions:
   contents: read
 
+env:
+  COMPILE_SDK: '37'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,7 +30,26 @@ jobs:
         uses: android-actions/setup-android@v3
 
       - name: Install Android SDK components
-        run: sdkmanager "platforms;android-34" "build-tools;35.0.0"
+        run: |
+          sdkmanager --install "platforms;android-${COMPILE_SDK}" "build-tools;35.0.0"
+          echo "PLATFORM_DIR=$ANDROID_HOME/platforms/android-${COMPILE_SDK}" >> "$GITHUB_ENV"
+
+      # AOSP platform packages published for API 37 initially shipped
+      # AndroidVersion.ApiLevel=37.0, which AGP cannot parse as an integer.
+      - name: Normalise platform metadata
+        run: |
+          set -euo pipefail
+          PROP="$PLATFORM_DIR/source.properties"
+          test -f "$PROP"
+          if grep -q '^AndroidVersion.ApiLevel=37\.0$' "$PROP"; then
+            sed -i 's/^AndroidVersion.ApiLevel=.*/AndroidVersion.ApiLevel=37/' "$PROP"
+          fi
+          grep '^AndroidVersion.ApiLevel=' "$PROP"
+
+      # The sandbox needs a locally patched ARM64 aapt2; hosted runners must use
+      # the official AAPT2 that AGP resolves from Maven.
+      - name: Drop local AAPT2 override
+        run: sed -i '/^android\.aapt2FromMavenOverride=/d' gradle.properties
 
       - name: Grant Gradle wrapper permission
         run: chmod +x gradlew
@@ -48,6 +70,7 @@ jobs:
           APK="app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           unzip -t "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt2" dump badging "$APK" | grep -E "package:|sdkVersion|targetSdkVersion"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose "$APK"
           sha256sum "$APK"
 

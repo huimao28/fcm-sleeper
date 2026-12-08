@@ -6,20 +6,33 @@ plugins {
 
 android {
     namespace = "com.huimaotech.fcmsleeper"
-    compileSdk = 34
+    compileSdk = 37
     buildToolsVersion = "35.0.0"
     defaultConfig {
         applicationId = "com.huimaotech.fcmsleeper"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 37
         versionCode = 18
         versionName = "0.9.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+    signingConfigs {
+        // Shared debug key so locally built and CI built APKs keep the same signature and can
+        // overwrite each other without uninstalling (which would delete user data).
+        create("sharedDebug") {
+            storeFile = rootProject.file("keystore/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
     }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+    buildTypes {
+        debug { signingConfig = signingConfigs.getByName("sharedDebug") }
+    }
 }
 
 dependencies {
